@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play the self-taught network</title>
+<style>
+  :root {
+    --bg: #11151c; --panel: #1a2029; --line: #2b3441; --text: #e8ecf1; --muted: #8b97a7;
+    --board: #24468f; --hole: #0e1218; --you: #f2c14e; --net: #e4572e; --accent: #5aa9e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; justify-content: center; padding: 32px 16px;
+  }
+  main { width: 100%; max-width: 920px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+  .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 0 12px; height: 56px; align-items: end; }
+  .bar { background: var(--net); border-radius: 3px 3px 0 0; min-height: 2px; opacity: .85; transition: height .25s; }
+  .barlabels { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 2px 12px 8px; text-align: center; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .board { background: var(--board); border-radius: 14px; padding: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .col { display: grid; grid-template-rows: repeat(6, 1fr); gap: 8px; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 8px; }
+  .col:disabled { cursor: default; }
+  .col:focus-visible { outline: none; }
+  .col:not(:disabled):hover { background: rgba(255,255,255,.08); }
+  .col:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .cell { aspect-ratio: 1; border-radius: 50%; background: var(--hole); transition: background .15s; }
+  .cell.p-you { background: var(--you); }
+  .cell.p-net { background: var(--net); }
+  .cell.win { box-shadow: 0 0 0 4px #fff inset; }
+  .cell.last { box-shadow: 0 0 0 3px rgba(255,255,255,.45) inset; }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .panel + .panel { margin-top: 16px; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  #status { font-size: 17px; font-weight: 600; min-height: 26px; }
+  .legend { display: flex; gap: 16px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .meter { height: 10px; border-radius: 5px; background: var(--you); overflow: hidden; margin: 6px 0; }
+  .meter div { height: 100%; background: var(--net); width: 50%; transition: width .3s; }
+  .row { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+  label { display: block; color: var(--muted); font-size: 13px; margin: 12px 0 4px; }
+  select, button.action {
+    width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: #0f141b; color: var(--text); font: inherit;
+  }
+  button.action { background: var(--accent); color: #08131f; font-weight: 600; border: 0; cursor: pointer; margin-top: 14px; }
+  button.action:hover { filter: brightness(1.08); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Play the self-taught network</h1>
+  <p class="sub" id="info">A network that learned four-in-a-row only by playing itself.</p>
+  <div class="layout">
+    <section>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="barlabels" id="barlabels" aria-hidden="true"></div>
+      <div class="board" id="board"></div>
+    </section>
+    <aside>
+      <div class="panel">
+        <h2>Game</h2>
+        <div id="status" role="status" aria-live="polite">Your move</div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--you)"></span>You</span>
+          <span><span class="dot" style="background:var(--net)"></span>Network</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>What the network thinks</h2>
+        <div class="meter"><div id="meter"></div></div>
+        <div class="row"><span>Network wins</span><span id="chance">–</span></div>
+        <p class="note">The bars above the board show how much of its search went into each column on its last move.</p>
+      </div>
+      <div class="panel">
+        <h2>Settings</h2>
+        <label for="first">Who moves first</label>
+        <select id="first"><option value="you">You</option><option value="net">Network</option></select>
+        <label for="sims">Search per move</label>
+        <select id="sims">
+          <option value="1">1 simulation (instinct only)</option>
+          <option value="50">50 simulations</option>
+          <option value="200" selected>200 simulations</option>
+          <option value="800">800 simulations</option>
+        </select>
+        <button class="action" id="new">New game</button>
+      </div>
+    </aside>
+  </div>
+</main>
+<script>
+const COLS = 7, ROWS = 6;
+const boardEl = document.getElementById('board'), statusEl = document.getElementById('status');
+const barsEl = document.getElementById('bars'), labelsEl = document.getElementById('barlabels');
+let moves = [], netFirst = false, busy = false, over = false, winCells = [];
+
+function build() {
+  boardEl.innerHTML = ''; barsEl.innerHTML = ''; labelsEl.innerHTML = '';
+  for (let c = 0; c < COLS; c++) {
+    const col = document.createElement('button');
+    col.className = 'col'; col.setAttribute('aria-label', 'Drop in column ' + (c + 1));
+    col.onclick = () => humanMove(c);
+    for (let r = ROWS - 1; r >= 0; r--) {
+      const cell = document.createElement('div');
+      cell.className = 'cell'; cell.id = `cell-${c}-${r}`;
+      col.appendChild(cell);
+    }
+    boardEl.appendChild(col);
+    const bar = document.createElement('div'); bar.className = 'bar'; bar.style.height = '2px'; barsEl.appendChild(bar);
+    const lab = document.createElement('div'); lab.textContent = ''; labelsEl.appendChild(lab);
+  }
+}
+
+function render() {
+  const heights = Array(COLS).fill(0);
+  document.querySelectorAll('.cell').forEach(el => el.className = 'cell');
+  moves.forEach((c, i) => {
+    const r = heights[c]++;
+    const netMove = (i % 2 === 0) === netFirst;
+    const el = document.getElementById(`cell-${c}-${r}`);
+    el.classList.add(netMove ? 'p-net' : 'p-you');
+    if (i === moves.length - 1) el.classList.add('last');
+  });
+  winCells.forEach(([c, r]) => document.getElementById(`cell-${c}-${r}`).classList.add('win'));
+  [...boardEl.children].forEach((col, c) => col.disabled = busy || over || heights[c] >= ROWS);
+}
+
+function showAnalysis(data) {
+  const total = data.visits.reduce((a, b) => a + b, 0) || 1;
+  data.visits.forEach((v, c) => {
+    barsEl.children[c].style.height = Math.max(2, 56 * v / total) + 'px';
+    labelsEl.children[c].textContent = Math.round(100 * v / total) + '%';
+  });
+  document.getElementById('meter').style.width = (100 * data.win_chance) + '%';
+  document.getElementById('chance').textContent = Math.round(100 * data.win_chance) + '%';
+}
+
+function finish(status) {
+  over = true; winCells = status.cells;
+  const netIsPlayer = netFirst ? 1 : 2;
+  statusEl.textContent = status.winner === 0 ? 'Draw' : status.winner === netIsPlayer ? 'The network wins' : 'You win';
+}
+
+async function askNetwork() {
+  busy = true; statusEl.textContent = 'Network is thinking…'; render();
+  try {
+    const res = await fetch('/api/move', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({moves, sims: +document.getElementById('sims').value}),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    if (data.move !== undefined) { moves.push(data.move); showAnalysis(data); }
+    if (data.status.over) finish(data.status); else statusEl.textContent = 'Your move';
+  } catch (e) {
+    statusEl.textContent = 'Could not reach the server. Start a new game to retry.';
+  }
+  busy = false; render();
+}
+
+function humanMove(c) {
+  if (busy || over) return;
+  moves.push(c);
+  askNetwork();
+}
+
+function newGame() {
+  moves = []; over = false; winCells = [];
+  netFirst = document.getElementById('first').value === 'net';
+  build();
+  document.getElementById('meter').style.width = '50%';
+  document.getElementById('chance').textContent = '–';
+  statusEl.textContent = 'Your move';
+  render();
+  if (netFirst) askNetwork();
+}
+
+document.getElementById('new').onclick = newGame;
+fetch('/api/info').then(r => r.json()).then(d => {
+  document.getElementById('info').textContent =
+    `A ${d.parameters.toLocaleString()}-parameter network that learned four-in-a-row only by playing itself (training iteration ${d.iteration}).`;
+});
+newGame();
+</script>
+</body>
+</html>

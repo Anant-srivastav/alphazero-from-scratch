@@ -1,0 +1,12 @@
+500 positions where the move matters (to move: 442 winning, 58 drawing, 0 losing)
+                random:  40.8% best moves
+     mcts-rollout-1000:  86.6% best moves
+          alphabeta-d4:  86.8% best moves
+          alphabeta-d8:  89.6% best moves
+    network, no search:  79.2% best moves
+    network + MCTS 100:  89.0% best moves
+    network + MCTS 400:  91.8% best moves
+value output has the right sign on 88.1% of 622 won positions
+value output has the right sign on 71.8% of 451 lost positions
+mean |value| on 62 drawn positions: 0.49
+python3 -u solver_eval.py --run runs/main  330.41s user 26.76s system 86% cpu 6:53.77 total

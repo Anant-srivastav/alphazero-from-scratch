@@ -1,0 +1,668 @@
+{
+ "games_per_pairing": 40,
+ "sims": 100,
+ "ratings": {
+  "net-iter120": 1041.9,
+  "net-iter105": 998.5,
+  "net-iter75": 982.4,
+  "net-iter60": 981.6,
+  "net-iter90": 963.7,
+  "net-iter45": 877.6,
+  "net-iter30": 855.5,
+  "alphabeta-d8": 841.2,
+  "net-iter120-no-search": 815.0,
+  "alphabeta-d6": 790.8,
+  "net-iter15": 772.7,
+  "alphabeta-d4": 742.4,
+  "mcts-rollout-1000": 674.3,
+  "alphabeta-d2": 673.5,
+  "mcts-rollout-200": 479.0,
+  "random": 0.0
+ },
+ "matches": [
+  {
+   "a": "random",
+   "b": "mcts-rollout-200",
+   "wins": 0,
+   "draws": 0,
+   "losses": 40
+  },
+  {
+   "a": "random",
+   "b": "mcts-rollout-1000",
+   "wins": 0,
+   "draws": 0,
+   "losses": 40
+  },
+  {
+   "a": "random",
+   "b": "alphabeta-d2",
+   "wins": 0,
+   "draws": 0,
+   "losses": 40
+  },
+  {
+   "a": "random",
+   "b": "alphabeta-d4",
+   "wins": 0,
+   "draws": 0,
+   "losses": 40
+  },
+  {
+   "a": "random",
+   "b": "alphabeta-d6",
+   "wins": 0,
+   "draws": 0,
+   "losses": 40
+  },
+  {
+   "a": "random",
+   "b": "alphabeta-d8",
+   "wins": 0,
+   "draws": 0,
+   "losses": 40
+  },
+  {
+   "a": "mcts-rollout-200",
+   "b": "mcts-rollout-1000",
+   "wins": 5,
+   "draws": 1,
+   "losses": 34
+  },
+  {
+   "a": "mcts-rollout-200",
+   "b": "alphabeta-d2",
+   "wins": 8,
+   "draws": 1,
+   "losses": 31
+  },
+  {
+   "a": "mcts-rollout-200",
+   "b": "alphabeta-d4",
+   "wins": 5,
+   "draws": 0,
+   "losses": 35
+  },
+  {
+   "a": "mcts-rollout-200",
+   "b": "alphabeta-d6",
+   "wins": 3,
+   "draws": 1,
+   "losses": 36
+  },
+  {
+   "a": "mcts-rollout-200",
+   "b": "alphabeta-d8",
+   "wins": 3,
+   "draws": 0,
+   "losses": 37
+  },
+  {
+   "a": "mcts-rollout-1000",
+   "b": "alphabeta-d2",
+   "wins": 15,
+   "draws": 1,
+   "losses": 24
+  },
+  {
+   "a": "mcts-rollout-1000",
+   "b": "alphabeta-d4",
+   "wins": 13,
+   "draws": 1,
+   "losses": 26
+  },
+  {
+   "a": "mcts-rollout-1000",
+   "b": "alphabeta-d6",
+   "wins": 5,
+   "draws": 1,
+   "losses": 34
+  },
+  {
+   "a": "mcts-rollout-1000",
+   "b": "alphabeta-d8",
+   "wins": 10,
+   "draws": 1,
+   "losses": 29
+  },
+  {
+   "a": "alphabeta-d2",
+   "b": "alphabeta-d4",
+   "wins": 17,
+   "draws": 7,
+   "losses": 16
+  },
+  {
+   "a": "alphabeta-d2",
+   "b": "alphabeta-d6",
+   "wins": 11,
+   "draws": 4,
+   "losses": 25
+  },
+  {
+   "a": "alphabeta-d2",
+   "b": "alphabeta-d8",
+   "wins": 11,
+   "draws": 3,
+   "losses": 26
+  },
+  {
+   "a": "alphabeta-d4",
+   "b": "alphabeta-d6",
+   "wins": 14,
+   "draws": 8,
+   "losses": 18
+  },
+  {
+   "a": "alphabeta-d4",
+   "b": "alphabeta-d8",
+   "wins": 12,
+   "draws": 5,
+   "losses": 23
+  },
+  {
+   "a": "alphabeta-d6",
+   "b": "alphabeta-d8",
+   "wins": 10,
+   "draws": 11,
+   "losses": 19
+  },
+  {
+   "a": "net-iter15",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter15",
+   "b": "mcts-rollout-200",
+   "wins": 34,
+   "draws": 1,
+   "losses": 5
+  },
+  {
+   "a": "net-iter15",
+   "b": "mcts-rollout-1000",
+   "wins": 29,
+   "draws": 0,
+   "losses": 11
+  },
+  {
+   "a": "net-iter15",
+   "b": "alphabeta-d2",
+   "wins": 21,
+   "draws": 4,
+   "losses": 15
+  },
+  {
+   "a": "net-iter15",
+   "b": "alphabeta-d4",
+   "wins": 20,
+   "draws": 3,
+   "losses": 17
+  },
+  {
+   "a": "net-iter15",
+   "b": "alphabeta-d6",
+   "wins": 19,
+   "draws": 2,
+   "losses": 19
+  },
+  {
+   "a": "net-iter15",
+   "b": "alphabeta-d8",
+   "wins": 17,
+   "draws": 2,
+   "losses": 21
+  },
+  {
+   "a": "net-iter30",
+   "b": "net-iter15",
+   "wins": 23,
+   "draws": 12,
+   "losses": 5
+  },
+  {
+   "a": "net-iter30",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter30",
+   "b": "mcts-rollout-200",
+   "wins": 34,
+   "draws": 1,
+   "losses": 5
+  },
+  {
+   "a": "net-iter30",
+   "b": "mcts-rollout-1000",
+   "wins": 25,
+   "draws": 3,
+   "losses": 12
+  },
+  {
+   "a": "net-iter30",
+   "b": "alphabeta-d2",
+   "wins": 29,
+   "draws": 2,
+   "losses": 9
+  },
+  {
+   "a": "net-iter30",
+   "b": "alphabeta-d4",
+   "wins": 22,
+   "draws": 4,
+   "losses": 14
+  },
+  {
+   "a": "net-iter30",
+   "b": "alphabeta-d6",
+   "wins": 21,
+   "draws": 3,
+   "losses": 16
+  },
+  {
+   "a": "net-iter30",
+   "b": "alphabeta-d8",
+   "wins": 23,
+   "draws": 1,
+   "losses": 16
+  },
+  {
+   "a": "net-iter45",
+   "b": "net-iter30",
+   "wins": 13,
+   "draws": 15,
+   "losses": 12
+  },
+  {
+   "a": "net-iter45",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter45",
+   "b": "mcts-rollout-200",
+   "wins": 36,
+   "draws": 1,
+   "losses": 3
+  },
+  {
+   "a": "net-iter45",
+   "b": "mcts-rollout-1000",
+   "wins": 29,
+   "draws": 0,
+   "losses": 11
+  },
+  {
+   "a": "net-iter45",
+   "b": "alphabeta-d2",
+   "wins": 30,
+   "draws": 4,
+   "losses": 6
+  },
+  {
+   "a": "net-iter45",
+   "b": "alphabeta-d4",
+   "wins": 22,
+   "draws": 4,
+   "losses": 14
+  },
+  {
+   "a": "net-iter45",
+   "b": "alphabeta-d6",
+   "wins": 26,
+   "draws": 2,
+   "losses": 12
+  },
+  {
+   "a": "net-iter45",
+   "b": "alphabeta-d8",
+   "wins": 19,
+   "draws": 7,
+   "losses": 14
+  },
+  {
+   "a": "net-iter60",
+   "b": "net-iter45",
+   "wins": 20,
+   "draws": 8,
+   "losses": 12
+  },
+  {
+   "a": "net-iter60",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter60",
+   "b": "mcts-rollout-200",
+   "wins": 35,
+   "draws": 2,
+   "losses": 3
+  },
+  {
+   "a": "net-iter60",
+   "b": "mcts-rollout-1000",
+   "wins": 34,
+   "draws": 0,
+   "losses": 6
+  },
+  {
+   "a": "net-iter60",
+   "b": "alphabeta-d2",
+   "wins": 37,
+   "draws": 2,
+   "losses": 1
+  },
+  {
+   "a": "net-iter60",
+   "b": "alphabeta-d4",
+   "wins": 31,
+   "draws": 3,
+   "losses": 6
+  },
+  {
+   "a": "net-iter60",
+   "b": "alphabeta-d6",
+   "wins": 30,
+   "draws": 2,
+   "losses": 8
+  },
+  {
+   "a": "net-iter60",
+   "b": "alphabeta-d8",
+   "wins": 30,
+   "draws": 2,
+   "losses": 8
+  },
+  {
+   "a": "net-iter75",
+   "b": "net-iter60",
+   "wins": 20,
+   "draws": 9,
+   "losses": 11
+  },
+  {
+   "a": "net-iter75",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter75",
+   "b": "mcts-rollout-200",
+   "wins": 35,
+   "draws": 1,
+   "losses": 4
+  },
+  {
+   "a": "net-iter75",
+   "b": "mcts-rollout-1000",
+   "wins": 35,
+   "draws": 0,
+   "losses": 5
+  },
+  {
+   "a": "net-iter75",
+   "b": "alphabeta-d2",
+   "wins": 34,
+   "draws": 6,
+   "losses": 0
+  },
+  {
+   "a": "net-iter75",
+   "b": "alphabeta-d4",
+   "wins": 30,
+   "draws": 2,
+   "losses": 8
+  },
+  {
+   "a": "net-iter75",
+   "b": "alphabeta-d6",
+   "wins": 32,
+   "draws": 1,
+   "losses": 7
+  },
+  {
+   "a": "net-iter75",
+   "b": "alphabeta-d8",
+   "wins": 20,
+   "draws": 5,
+   "losses": 15
+  },
+  {
+   "a": "net-iter90",
+   "b": "net-iter75",
+   "wins": 19,
+   "draws": 3,
+   "losses": 18
+  },
+  {
+   "a": "net-iter90",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter90",
+   "b": "mcts-rollout-200",
+   "wins": 35,
+   "draws": 1,
+   "losses": 4
+  },
+  {
+   "a": "net-iter90",
+   "b": "mcts-rollout-1000",
+   "wins": 31,
+   "draws": 1,
+   "losses": 8
+  },
+  {
+   "a": "net-iter90",
+   "b": "alphabeta-d2",
+   "wins": 33,
+   "draws": 4,
+   "losses": 3
+  },
+  {
+   "a": "net-iter90",
+   "b": "alphabeta-d4",
+   "wins": 31,
+   "draws": 3,
+   "losses": 6
+  },
+  {
+   "a": "net-iter90",
+   "b": "alphabeta-d6",
+   "wins": 30,
+   "draws": 5,
+   "losses": 5
+  },
+  {
+   "a": "net-iter90",
+   "b": "alphabeta-d8",
+   "wins": 23,
+   "draws": 4,
+   "losses": 13
+  },
+  {
+   "a": "net-iter105",
+   "b": "net-iter90",
+   "wins": 21,
+   "draws": 4,
+   "losses": 15
+  },
+  {
+   "a": "net-iter105",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter105",
+   "b": "mcts-rollout-200",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter105",
+   "b": "mcts-rollout-1000",
+   "wins": 33,
+   "draws": 0,
+   "losses": 7
+  },
+  {
+   "a": "net-iter105",
+   "b": "alphabeta-d2",
+   "wins": 33,
+   "draws": 5,
+   "losses": 2
+  },
+  {
+   "a": "net-iter105",
+   "b": "alphabeta-d4",
+   "wins": 31,
+   "draws": 3,
+   "losses": 6
+  },
+  {
+   "a": "net-iter105",
+   "b": "alphabeta-d6",
+   "wins": 30,
+   "draws": 2,
+   "losses": 8
+  },
+  {
+   "a": "net-iter105",
+   "b": "alphabeta-d8",
+   "wins": 25,
+   "draws": 1,
+   "losses": 14
+  },
+  {
+   "a": "net-iter120",
+   "b": "net-iter105",
+   "wins": 17,
+   "draws": 9,
+   "losses": 14
+  },
+  {
+   "a": "net-iter120",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter120",
+   "b": "mcts-rollout-200",
+   "wins": 38,
+   "draws": 1,
+   "losses": 1
+  },
+  {
+   "a": "net-iter120",
+   "b": "mcts-rollout-1000",
+   "wins": 33,
+   "draws": 0,
+   "losses": 7
+  },
+  {
+   "a": "net-iter120",
+   "b": "alphabeta-d2",
+   "wins": 35,
+   "draws": 3,
+   "losses": 2
+  },
+  {
+   "a": "net-iter120",
+   "b": "alphabeta-d4",
+   "wins": 32,
+   "draws": 5,
+   "losses": 3
+  },
+  {
+   "a": "net-iter120",
+   "b": "alphabeta-d6",
+   "wins": 28,
+   "draws": 6,
+   "losses": 6
+  },
+  {
+   "a": "net-iter120",
+   "b": "alphabeta-d8",
+   "wins": 31,
+   "draws": 5,
+   "losses": 4
+  },
+  {
+   "a": "net-iter120-no-search",
+   "b": "random",
+   "wins": 40,
+   "draws": 0,
+   "losses": 0
+  },
+  {
+   "a": "net-iter120-no-search",
+   "b": "mcts-rollout-200",
+   "wins": 29,
+   "draws": 3,
+   "losses": 8
+  },
+  {
+   "a": "net-iter120-no-search",
+   "b": "mcts-rollout-1000",
+   "wins": 23,
+   "draws": 1,
+   "losses": 16
+  },
+  {
+   "a": "net-iter120-no-search",
+   "b": "alphabeta-d2",
+   "wins": 27,
+   "draws": 7,
+   "losses": 6
+  },
+  {
+   "a": "net-iter120-no-search",
+   "b": "alphabeta-d4",
+   "wins": 27,
+   "draws": 6,
+   "losses": 7
+  },
+  {
+   "a": "net-iter120-no-search",
+   "b": "alphabeta-d6",
+   "wins": 19,
+   "draws": 6,
+   "losses": 15
+  },
+  {
+   "a": "net-iter120-no-search",
+   "b": "alphabeta-d8",
+   "wins": 17,
+   "draws": 4,
+   "losses": 19
+  },
+  {
+   "a": "net-iter120",
+   "b": "net-iter120-no-search",
+   "wins": 28,
+   "draws": 9,
+   "losses": 3
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "iteration": 120,
+ "positions": 500,
+ "best_move_rate": {
+  "random": 0.408,
+  "mcts-rollout-1000": 0.866,
+  "alphabeta-d4": 0.868,
+  "alphabeta-d8": 0.896,
+  "network, no search": 0.792,
+  "network + MCTS 100": 0.89,
+  "network + MCTS 400": 0.918
+ },
+ "value_check": {
+  "won": {
+   "positions": 622,
+   "right_sign": 0.8810289389067524
+  },
+  "lost": {
+   "positions": 451,
+   "right_sign": 0.7184035476718403
+  },
+  "drawn": {
+   "positions": 62,
+   "mean_abs_value": 0.4928546256175445
+  }
+ }
+}
